@@ -641,6 +641,12 @@ STAGE1_PACKAGES=(
     # iproute2 : « ip », que cloud-init cherche pour choisir son renderer
     # reseau et dont l'absence le laissait sans aucun.
     gpm iproute2
+    # openblas : scipy n'a pas de roue s390x et se compile, et sa
+    # configuration meson exige un BLAS/LAPACK en plus de gfortran ; sans lui
+    # elle s'arrete sur la dependance absente, et scikit-learn tombe avec
+    # elle. La recette produit aussi blas-openblas, qui pose blas.pc et
+    # lapack.pc pour qui les cherche sous ces noms.
+    openblas
 )
 
 # Packages a stage-1 run is EXPECTED to report as failed.
